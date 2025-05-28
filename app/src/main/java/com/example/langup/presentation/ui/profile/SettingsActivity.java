@@ -58,7 +58,7 @@ public class SettingsActivity extends BaseActivity {
         vibrationSwitch.setChecked(preferences.getBoolean("vibration", true));
         
         String currentLanguage = preferences.getString("language", "en");
-        int position = 0; // Default to English
+        int position = 0;
         
         switch (currentLanguage) {
             case "ru":
@@ -86,13 +86,10 @@ public class SettingsActivity extends BaseActivity {
     private void saveSettings() {
         SharedPreferences.Editor editor = preferences.edit();
 
-        // Save sound effects setting
         editor.putBoolean("sound_effects", soundEffectsSwitch.isChecked());
 
-        // Save vibration setting
         editor.putBoolean("vibration", vibrationSwitch.isChecked());
 
-        // Save language setting
         String languageCode;
         switch (languageSpinner.getSelectedItemPosition()) {
             case 1:

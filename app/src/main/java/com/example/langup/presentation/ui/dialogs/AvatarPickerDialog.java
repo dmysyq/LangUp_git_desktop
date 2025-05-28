@@ -34,12 +34,10 @@ public class AvatarPickerDialog extends Dialog {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_avatar_picker);
 
-        // Set up RecyclerView
         RecyclerView recyclerView = findViewById(R.id.avatarRecyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
         recyclerView.setAdapter(new AvatarAdapter(avatarManager.getAvatarPaths()));
 
-        // Set up close button
         findViewById(R.id.closeButton).setOnClickListener(v -> dismiss());
     }
 

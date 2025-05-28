@@ -25,5 +25,4 @@ public class Episode {
     @SerializedName("order")
     private int order;
 
-    // ... existing code ...
-} 
+}

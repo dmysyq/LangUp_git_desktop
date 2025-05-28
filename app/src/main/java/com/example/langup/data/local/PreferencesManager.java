@@ -51,11 +51,9 @@ public class PreferencesManager {
         
         Log.d(TAG, "Saving preferences for user " + userId + ": " + preferences);
         
-        // Save directly to user document
         firestore.collection("users").document(userId)
             .update("preferences", preferences)
             .addOnSuccessListener(aVoid -> {
-                // Also update local SharedPreferences
                 SharedPreferences.Editor editor = sharedPreferences.edit();
                 editor.putStringSet(KEY_GENRES, new HashSet<>(getGenres()));
                 editor.putStringSet(KEY_COUNTRIES, new HashSet<>(getCountries()));

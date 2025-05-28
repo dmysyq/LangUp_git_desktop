@@ -57,7 +57,6 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
         firebaseAuth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
 
-        // Initialize Google Sign In
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken("350062158843-5tkibsnqdetvb4fn8re0uj4607rb80sr.apps.googleusercontent.com")
                 .requestEmail()
@@ -223,13 +222,11 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
                         String name = Objects.requireNonNull(task.getResult().getUser()).getDisplayName();
                         String email = task.getResult().getUser().getEmail();
                         
-                        // Check if this is a new user by checking if the user document exists
                         String userId = Objects.requireNonNull(firebaseAuth.getCurrentUser()).getUid();
                         firestore.collection("users").document(userId)
                                 .get()
                                 .addOnCompleteListener(documentTask -> {
                                     if (documentTask.isSuccessful() && !documentTask.getResult().exists()) {
-                                        // This is a new user, save their data
                                         android.util.Log.d("SignUpActivity", "New user detected, saving user data");
                                         if (name != null && email != null) {
                                             saveUserData(name, email);
@@ -261,7 +258,6 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
     }
 
     private void signUpWithFacebook() {
-        // Implement Facebook sign-up
         Toast.makeText(this, "Facebook sign-up not implemented yet", Toast.LENGTH_SHORT).show();
     }
 

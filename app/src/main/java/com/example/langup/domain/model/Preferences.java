@@ -17,12 +17,10 @@ public class Preferences {
         this.sources = sources;
     }
 
-    // Getters
     public List<String> getGenres() { return genres; }
     public List<String> getCountries() { return countries; }
     public List<String> getSources() { return sources; }
 
-    // Setters
     public void setGenres(List<String> genres) { this.genres = genres; }
     public void setCountries(List<String> countries) { this.countries = countries; }
     public void setSources(List<String> sources) { this.sources = sources; }

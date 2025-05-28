@@ -52,8 +52,8 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     private int selectedDifficulty = 0;
     private String selectedAccent = "";
     private String selectedSource = "";
-    private String currentLanguage = "en"; // Default language is English
-    private MenuItem filterMenuItem; // Store reference to filter menu item
+    private String currentLanguage = "en";
+    private MenuItem filterMenuItem;
     private SubscriptionManager subscriptionManager;
     private static final int REQUEST_SUBSCRIBE = 102;
 
@@ -66,11 +66,9 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         
-        // Check if user is authenticated
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
-            // User is not authenticated, redirect to WelcomeActivity
             startActivity(new Intent(this, WelcomeActivity.class));
-            finish(); // Close MainActivity
+            finish();
             return;
         }
         
@@ -96,7 +94,6 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         setSupportActionBar(toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayShowTitleEnabled(false);
         
-        // Create layout for toolbar content
         LinearLayout toolbarLayout = new LinearLayout(this);
         toolbarLayout.setLayoutParams(new Toolbar.LayoutParams(
             Toolbar.LayoutParams.MATCH_PARENT,
@@ -104,7 +101,6 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         ));
         toolbarLayout.setOrientation(LinearLayout.HORIZONTAL);
 
-        // Add language spinner to the left
         Spinner languageSpinner = findViewById(R.id.languageSpinner);
         if (languageSpinner != null && languageSpinner.getParent() != null) {
             ((ViewGroup) languageSpinner.getParent()).removeView(languageSpinner);
@@ -112,12 +108,11 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             );
-            spinnerParams.setMarginStart(16); // Add some margin from the left edge
+            spinnerParams.setMarginStart(16);
             languageSpinner.setLayoutParams(spinnerParams);
             toolbarLayout.addView(languageSpinner);
         }
 
-        // Add title in the center
         TextView titleView = new TextView(this);
         titleView.setText(R.string.app_name);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
@@ -125,15 +120,14 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
             LinearLayout.LayoutParams.WRAP_CONTENT
         );
         titleParams.gravity = android.view.Gravity.CENTER;
-        titleParams.leftMargin = 248; // Adjust this value to fine-tune the position
-        titleParams.rightMargin = 248; // Adjust this value to fine-tune the position
+        titleParams.leftMargin = 248;
+        titleParams.rightMargin = 248;
         titleView.setLayoutParams(titleParams);
         titleView.setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Headline6);
         titleView.setTextColor(getResources().getColor(R.color.text_tertiary_light, null));
         titleView.setTextSize(20);
         toolbarLayout.addView(titleView);
 
-        // Add the layout to toolbar
         toolbar.addView(toolbarLayout);
     }
 
@@ -143,7 +137,7 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         ImageButton settingsButton = findViewById(R.id.nav_settings);
 
         homeButton.setOnClickListener(v -> {
-            // Already on home
+            // Handle home button click
         });
 
         profileButton.setOnClickListener(v -> {
@@ -188,7 +182,6 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
             filterMenuItem.setEnabled(isEnglish);
             filterMenuItem.setVisible(isEnglish);
             
-            // Reset filters if switching from English to another language
             if (!isEnglish) {
                 onResetFilters();
             }
@@ -228,7 +221,6 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     }
 
     private void applyFilters() {
-        // Only apply filters if current language is English
         if (!"en".equals(currentLanguage)) {
             return;
         }
@@ -281,25 +273,21 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
             subscriptionManager.checkSubscription(new SubscriptionManager.SubscriptionCallback() {
                 @Override
                 public void onSuccess(Subscription subscription) {
-                    // User is subscribed, open the series
                     startSeriesActivity(series);
                 }
 
                 @Override
                 public void onError(String error) {
-                    // User is not subscribed or error occurred
                     Toast.makeText(MainActivity.this, R.string.premium_content_requires_subscription, Toast.LENGTH_SHORT).show();
                     openSubscribeActivity();
                 }
             });
         } else {
-            // Not a premium series, open directly
             startSeriesActivity(series);
         }
     }
 
     private void startSeriesActivity(Series series) {
-        // Replace placeholder with actual logic to launch LevelSelectionActivity
         Intent intent = new Intent(this, LevelSelectionActivity.class);
         intent.putExtra("series_id", series.getId());
         intent.putExtra("title", series.getMetadata().getTitle());
@@ -308,14 +296,12 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         intent.putExtra("accent", series.getMetadata().getAccent());
         intent.putExtra("video_url", series.getMetadata().getVideoUrl());
 
-        // Handle null transcript
         String transcript = "";
         if (series.getContent() != null && series.getContent().getTranscript() != null) {
             transcript = series.getContent().getTranscript().getFull();
         }
         intent.putExtra("transcript", transcript);
 
-        // Handle null content
         if (series.getContent() != null) {
             intent.putExtra("vocabulary", new Gson().toJson(series.getContent().getVocabulary()));
             intent.putExtra("questions", new Gson().toJson(series.getContent().getQuestions()));
@@ -339,8 +325,6 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_SUBSCRIBE && resultCode == RESULT_OK) {
-            // Subscription successful, refresh UI if needed (optional here, as check happens on resume)
-            // For now, just log or show a message
             Log.d(TAG, "Subscription successful, returning from SubscribeActivity");
         }
     }

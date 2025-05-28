@@ -34,7 +34,6 @@ public class ProductRepository {
     public List<Product> getDefaultProducts() {
         List<Product> products = new ArrayList<>();
         
-        // Add some default products
         products.add(new Product(
             "premium_monthly",
             "Premium Monthly",

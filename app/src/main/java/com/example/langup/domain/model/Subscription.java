@@ -23,7 +23,6 @@ public class Subscription {
         this.isActive = isActive;
     }
 
-    // Getters
     public String getUserId() { return userId; }
     public String getProductId() { return productId; }
     public String getType() { return type; }
@@ -32,7 +31,6 @@ public class Subscription {
     public boolean isActive() { return isActive; }
     public boolean getIsActive() { return isActive; }
 
-    // Setters
     public void setUserId(String userId) { this.userId = userId; }
     public void setProductId(String productId) { this.productId = productId; }
     public void setType(String type) { this.type = type; }

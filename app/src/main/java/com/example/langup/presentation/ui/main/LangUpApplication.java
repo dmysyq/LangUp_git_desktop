@@ -10,8 +10,6 @@ public class LangUpApplication extends Application {
 
     @Override
     protected void attachBaseContext(Context base) {
-        // Create a temporary LocaleManager just for context wrapping
-        // We'll create the permanent instance in onCreate
         super.attachBaseContext(LocaleManager.onAttach(base));
     }
 
@@ -19,10 +17,8 @@ public class LangUpApplication extends Application {
     public void onCreate() {
         super.onCreate();
         
-        // Initialize the LocaleManager with the application context
         LocaleManager localeManager = LocaleManager.getInstance(this);
         
-        // Apply the current locale
         Configuration configuration = getResources().getConfiguration();
         configuration.setLocale(localeManager.getCurrentLocale());
         getResources().updateConfiguration(configuration, getResources().getDisplayMetrics());

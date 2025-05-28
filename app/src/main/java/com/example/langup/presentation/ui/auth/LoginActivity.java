@@ -50,7 +50,6 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
         authManager.setTokenRefreshListener(this);
         firebaseAuth = FirebaseAuth.getInstance();
 
-        // Initialize Google Sign In with default configuration
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken("350062158843-5tkibsnqdetvb4fn8re0uj4607rb80sr.apps.googleusercontent.com")
                 .requestEmail()
@@ -199,8 +198,7 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
     private void firebaseAuthWithGoogle(String idToken) {
         android.util.Log.d("LoginActivity", "Starting Firebase authentication with Google token");
         AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
-        
-        // First try to sign in
+
         firebaseAuth.signInWithCredential(credential)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
@@ -245,7 +243,6 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
     }
 
     private void signInWithFacebook() {
-        // Implement Facebook sign-in
         Toast.makeText(this, "Facebook sign-in not implemented yet", Toast.LENGTH_SHORT).show();
     }
 

@@ -41,7 +41,6 @@ public class QuestionsActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Get data from intent
         String title = getIntent().getStringExtra("title");
         String questionsJson = getIntent().getStringExtra("questions");
 
@@ -118,7 +117,6 @@ public class QuestionsActivity extends BaseActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // Проверка, отвечены ли все вопросы
     private boolean allQuestionsAnswered() {
         if (questions == null) return false;
         for (Question q : questions) {

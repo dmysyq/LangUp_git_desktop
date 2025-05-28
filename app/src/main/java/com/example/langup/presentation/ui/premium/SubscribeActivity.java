@@ -36,7 +36,6 @@ public class SubscribeActivity extends AppCompatActivity {
         monthlyButton = findViewById(R.id.monthlyButton);
         yearlyButton = findViewById(R.id.yearlyButton);
 
-        // Default selection: monthly
         setSelectedType("monthly");
 
         monthlyButton.setOnClickListener(v -> setSelectedType("monthly"));

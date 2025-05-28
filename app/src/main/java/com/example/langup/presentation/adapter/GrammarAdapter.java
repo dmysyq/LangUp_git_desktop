@@ -49,7 +49,6 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
             radioButtons.add(radioButton);
             holder.optionsRadioGroup.addView(radioButton);
         }
-        // Восстановить выбранный ответ
         if (exercise.getSelectedAnswer() != null) {
             for (int i = 0; i < exercise.getOptions().size(); i++) {
                 if (exercise.getOptions().get(i).equals(exercise.getSelectedAnswer())) {
@@ -58,7 +57,6 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
                 }
             }
         }
-        // Если уже отвечено, покрасить варианты
         if (exercise.isAnswered()) {
             for (int i = 0; i < holder.optionsRadioGroup.getChildCount(); i++) {
                 RadioButton button = (RadioButton) holder.optionsRadioGroup.getChildAt(i);
@@ -76,7 +74,7 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
                         button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
                     }
                 } else {
-                    button.setBackgroundColor(0x00000000); // transparent
+                    button.setBackgroundColor(0x00000000);
                 }
                 button.setEnabled(false);
             }
@@ -128,7 +126,7 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
                     button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
                 }
             } else {
-                button.setBackgroundColor(0x00000000); // transparent
+                button.setBackgroundColor(0x00000000);
             }
         }
     }

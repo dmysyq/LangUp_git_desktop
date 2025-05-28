@@ -37,7 +37,6 @@ public class VocabularyActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Get data from intent
         String title = getIntent().getStringExtra("title");
         String vocabularyJson = getIntent().getStringExtra("vocabulary");
 

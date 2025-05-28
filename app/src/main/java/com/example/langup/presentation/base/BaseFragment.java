@@ -29,7 +29,6 @@ public abstract class BaseFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (getActivity() != null) {
-            // Проверяем, не изменился ли язык
             String currentLanguage = localeManager.getCurrentLanguage();
             if (!currentLanguage.equals(getResources().getConfiguration().locale.getLanguage())) {
                 localeManager.forceLocaleUpdate(getActivity());

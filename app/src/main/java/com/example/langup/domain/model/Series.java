@@ -16,15 +16,12 @@ public class Series implements Serializable {
         content = new SeriesContent();
     }
 
-    // Getters
     public SeriesMetadata getMetadata() { return metadata; }
     public SeriesContent getContent() { return content; }
 
-    // Setters
     public void setMetadata(SeriesMetadata metadata) { this.metadata = metadata; }
     public void setContent(SeriesContent content) { this.content = content; }
 
-    // Convenience methods for metadata
     public String getId() { return metadata.getId(); }
     public String getTitle() { return metadata.getTitle(); }
     public String getDescription() { return metadata.getDescription(); }

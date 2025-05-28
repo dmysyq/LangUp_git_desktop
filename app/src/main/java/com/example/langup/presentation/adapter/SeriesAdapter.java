@@ -44,23 +44,18 @@ public class SeriesAdapter extends RecyclerView.Adapter<SeriesAdapter.SeriesView
         
         Log.d("SeriesAdapter", "Binding series: " + metadata.getTitle());
         
-        // Set title
         holder.titleTextView.setText(metadata.getTitle());
         
-        // Set accent and difficulty
         holder.accentTextView.setText(metadata.getAccent());
         holder.difficultyTextView.setText(String.format("Level %d", metadata.getDifficulty()));
         
-        // Set country and source
         holder.countryTextView.setText(metadata.getCountry());
         holder.sourceTextView.setText(metadata.getSource());
         
-        // Load image using Glide
         String imageUrl = metadata.getImageUrl();
         Log.d("SeriesAdapter", "Loading image from URL: " + imageUrl);
         
         if (imageUrl != null) {
-            // Always load from assets/banner folder and append .png extension
             String assetPath = "file:///android_asset/banner/" + imageUrl + ".png";
             Glide.with(holder.itemView.getContext())
                 .load(assetPath)
@@ -72,7 +67,6 @@ public class SeriesAdapter extends RecyclerView.Adapter<SeriesAdapter.SeriesView
             holder.imageView.setImageResource(R.drawable.ic_image_placeholder);
         }
         
-        // Premium icon
         ImageView premiumIcon = holder.itemView.findViewById(R.id.premium_icon);
         if (metadata.isPremium()) {
             premiumIcon.setVisibility(View.VISIBLE);

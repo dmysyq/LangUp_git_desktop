@@ -66,7 +66,6 @@ public class LocaleManager {
     public void setLocale(String language) {
         if (preferences == null) return;
         
-        // Проверяем валидность языка
         if (!isValidLanguage(language)) {
             language = LANGUAGE_EN;
         }

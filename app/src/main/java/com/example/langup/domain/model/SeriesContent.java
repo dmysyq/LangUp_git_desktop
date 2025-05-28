@@ -16,13 +16,11 @@ public class  SeriesContent implements Serializable {
         grammar = new ArrayList<>();
     }
 
-    // Getters
     public List<VocabularyItem> getVocabulary() { return vocabulary; }
     public List<Question> getQuestions() { return questions; }
     public List<Grammar> getGrammar() { return grammar; }
     public Transcript getTranscript() { return transcript; }
 
-    // Setters
     public void setVocabulary(List<VocabularyItem> vocabulary) { this.vocabulary = vocabulary; }
     public void setQuestions(List<Question> questions) { this.questions = questions; }
     public void setGrammar(List<Grammar> grammar) { this.grammar = grammar; }

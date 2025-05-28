@@ -70,7 +70,6 @@ public class UserProfileActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Initialize Firebase and managers
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         avatarManager = new AvatarManager(this);
@@ -83,15 +82,12 @@ public class UserProfileActivity extends BaseActivity {
         preferencesManager = new PreferencesManager(this, userId);
         subscriptionManager = new SubscriptionManager(this);
 
-        // Initialize views
         initializeViews();
         
-        // Load user data and preferences
         loadUserData();
         loadUserPreferences();
         checkSubscription();
 
-        // Set up click listeners
         setupClickListeners();
     }
 
@@ -111,10 +107,8 @@ public class UserProfileActivity extends BaseActivity {
         subscriptionDate = findViewById(R.id.subscriptionDate);
         subscribeButton = findViewById(R.id.subscribeButton);
 
-        // Set email field as non-editable
         emailEditText.setEnabled(false);
 
-        // Initialize predefined values
         initializePreferences();
     }
 
@@ -123,7 +117,6 @@ public class UserProfileActivity extends BaseActivity {
         String currentLanguage = localeManager.getCurrentLanguage();
         String languageSuffix = currentLanguage.equals("ru") ? "_ru" : "_en";
 
-        // Initialize genres
         String[] genres = getResources().getStringArray(
             getResources().getIdentifier("genres" + languageSuffix, "array", getPackageName())
         );
@@ -131,7 +124,6 @@ public class UserProfileActivity extends BaseActivity {
             addChip(genresChipGroup, genre);
         }
 
-        // Initialize countries
         String[] countries = getResources().getStringArray(
             getResources().getIdentifier("countries" + languageSuffix, "array", getPackageName())
         );
@@ -139,7 +131,6 @@ public class UserProfileActivity extends BaseActivity {
             addChip(countriesChipGroup, country);
         }
 
-        // Initialize sources
         String[] sources = getResources().getStringArray(
             getResources().getIdentifier("sources" + languageSuffix, "array", getPackageName())
         );
@@ -155,13 +146,11 @@ public class UserProfileActivity extends BaseActivity {
         chip.setClickable(true);
         chip.setFocusable(true);
         
-        // Применяем базовый стиль
         chip.setChipBackgroundColorResource(R.color.chip_background);
         chip.setTextColor(getResources().getColor(R.color.chip_text));
         chip.setChipStrokeColorResource(R.color.chip_stroke);
         chip.setChipStrokeWidth(getResources().getDimensionPixelSize(R.dimen.chip_stroke_width));
         
-        // Устанавливаем размеры и отступы
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         chip.setPadding(
             getResources().getDimensionPixelSize(R.dimen.chip_padding_horizontal),
@@ -171,7 +160,6 @@ public class UserProfileActivity extends BaseActivity {
         );
         chip.setMinHeight(getResources().getDimensionPixelSize(R.dimen.chip_min_height));
         
-        // Добавляем слушатель для обработки выбора
         chip.setOnCheckedChangeListener((buttonView, isChecked) -> updateChipState(chip, isChecked));
         
         chipGroup.addView(chip);
@@ -188,7 +176,6 @@ public class UserProfileActivity extends BaseActivity {
             chip.setChipStrokeColorResource(R.color.chip_stroke);
         }
         
-        // Update preferences when chip state changes
         updatePreferencesFromChips();
     }
     
@@ -253,7 +240,6 @@ public class UserProfileActivity extends BaseActivity {
         logoutButton.setOnClickListener(v -> logout());
         changeAvatarButton.setOnClickListener(v -> showAvatarPicker());
         
-        // Add click listener for save preferences button if it exists
         if (savePreferencesButton != null) {
             savePreferencesButton.setOnClickListener(v -> saveUserPreferences());
         }
@@ -286,13 +272,11 @@ public class UserProfileActivity extends BaseActivity {
                 if (document.exists()) {
                     Log.d(TAG, "Document data: " + document.getData());
                     
-                    // Get user data with null checks
                     String name = document.getString("name");
                     String username = document.getString("username");
                     String email = document.getString("email");
                     currentAvatarPath = document.getString("avatarPath");
 
-                    // Update UI
                     if (name != null) nameEditText.setText(name);
                     if (username != null) usernameEditText.setText(username);
                     if (email != null) {
@@ -301,11 +285,9 @@ public class UserProfileActivity extends BaseActivity {
                         emailEditText.setText(user.getEmail());
                     }
 
-                    // Load avatar
                     if (currentAvatarPath != null) {
                         avatarImageView.setImageDrawable(avatarManager.getAvatarDrawable(currentAvatarPath));
                     } else {
-                        // Set default avatar
                         currentAvatarPath = avatarManager.getDefaultAvatarPath();
                         if (currentAvatarPath != null) {
                             avatarImageView.setImageDrawable(avatarManager.getAvatarDrawable(currentAvatarPath));
@@ -335,7 +317,7 @@ public class UserProfileActivity extends BaseActivity {
             .set(userData)
             .addOnSuccessListener(aVoid -> {
                 Log.d(TAG, "User profile created successfully");
-                loadUserData(); // Reload data after creation
+                loadUserData();
             })
             .addOnFailureListener(e -> {
                 Log.e(TAG, "Error creating user profile", e);

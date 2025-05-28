@@ -19,7 +19,6 @@ public class Purchase {
         this.status = status;
     }
 
-    // Getters and setters
     public String getSeriesId() {
         return seriesId;
     }

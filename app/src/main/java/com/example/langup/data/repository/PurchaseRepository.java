@@ -21,7 +21,7 @@ public class PurchaseRepository {
         Purchase purchase = new Purchase(
             seriesId,
             Timestamp.now(),
-            null, // No expiry for single purchases
+            null,
             "active"
         );
 

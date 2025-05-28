@@ -53,17 +53,14 @@ public class PaymentActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        // For now, we'll use default products
         List<Product> products = productRepository.getDefaultProducts();
         ProductAdapter adapter = new ProductAdapter(products, this::handlePurchase);
         productsRecyclerView.setAdapter(adapter);
     }
 
     private void handlePurchase(Product product) {
-        // Simulate payment process
         Toast.makeText(this, "Processing payment...", Toast.LENGTH_SHORT).show();
 
-        // Add purchase to Firebase
         purchaseRepository.addPurchase(seriesId)
                 .addOnSuccessListener(aVoid -> {
                     Toast.makeText(this, "Purchase successful!", Toast.LENGTH_SHORT).show();

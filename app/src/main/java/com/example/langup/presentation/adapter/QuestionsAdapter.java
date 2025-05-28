@@ -60,12 +60,10 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
                 radioButtons.add(radioButton);
                 holder.singleChoiceGroup.addView(radioButton);
             }
-            // Восстановить выбранный ответ
             if (question.getSelectedAnswer() != null) {
                 RadioButton selected = holder.singleChoiceGroup.findViewById(question.getSelectedAnswer());
                 if (selected != null) selected.setChecked(true);
             }
-            // Если уже отвечено, покрасить варианты
             if (question.isAnswered()) {
                 for (int i = 0; i < holder.singleChoiceGroup.getChildCount(); i++) {
                     RadioButton rb = (RadioButton) holder.singleChoiceGroup.getChildAt(i);
@@ -111,7 +109,6 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
                 });
                 holder.multipleChoiceGroup.addView(checkBox);
             }
-            // Если уже отвечено, покрасить варианты
             if (question.isAnswered()) {
                 for (int i = 0; i < holder.multipleChoiceGroup.getChildCount(); i++) {
                     CheckBox cb = (CheckBox) holder.multipleChoiceGroup.getChildAt(i);
@@ -155,7 +152,6 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
                     updateOptionColor(correctButton, true, false);
                 }
                 
-                // Disable radio buttons after checking
                 for (int i = 0; i < holder.singleChoiceGroup.getChildCount(); i++) {
                     RadioButton radioButton = (RadioButton) holder.singleChoiceGroup.getChildAt(i);
                     radioButton.setEnabled(false);
@@ -178,7 +174,6 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
             isCorrect = selectedAnswers.equals(question.getCorrectAnswers());
             Log.d(TAG, "checkAnswer: Multiple choice - isCorrect=" + isCorrect);
             
-            // Update colors for all options
             for (int i = 0; i < holder.multipleChoiceGroup.getChildCount(); i++) {
                 CheckBox checkBox = (CheckBox) holder.multipleChoiceGroup.getChildAt(i);
                 boolean isSelected = selectedAnswers.contains(i);
@@ -192,13 +187,10 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
                 } else if (isCorrectAnswer) {
                     updateOptionColor(checkBox, false, true); // yellow
                 }
-                // Disable checkboxes after checking
                 checkBox.setEnabled(false);
             }
         }
-        // Disable check button after checking
         holder.checkButton.setEnabled(false);
-        // Оповестим активность, что был дан ответ (чтобы обновить счетчик)
         if (holder.itemView.getContext() instanceof android.app.Activity) {
             ((android.app.Activity) holder.itemView.getContext()).runOnUiThread(() -> {
                 if (holder.itemView.getContext() instanceof com.example.langup.presentation.ui.questions.QuestionsActivity) {

@@ -6,7 +6,7 @@ public class Product {
     private double price;
     private String currency;
     private String description;
-    private String type; // "single" or "subscription"
+    private String type;
 
     public Product() {
         // Required empty constructor for Firebase
@@ -21,7 +21,6 @@ public class Product {
         this.type = type;
     }
 
-    // Getters and setters
     public String getId() {
         return id;
     }

@@ -44,7 +44,6 @@ public class SubscriptionManager {
         this.db = FirebaseFirestore.getInstance();
         this.auth = FirebaseAuth.getInstance();
         
-        // Initialize Stripe
         PaymentConfiguration.init(context, "pk_test_51RPUd7P4tVIMsRBYCzX8QuIRynuOpWHVE9V5CgoDeg4zOJ2huEMdiU3nsuFBTD4lmaihlaSenQ0YQcruSbeOM96700YXo7w0NA");
         this.stripe = new Stripe(context, PaymentConfiguration.getInstance(context).getPublishableKey());
     }

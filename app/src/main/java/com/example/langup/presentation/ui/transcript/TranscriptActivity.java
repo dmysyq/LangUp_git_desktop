@@ -29,7 +29,6 @@ public class TranscriptActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Get data from intent
         String title = getIntent().getStringExtra("title");
         String transcript = getIntent().getStringExtra("transcript");
 
@@ -72,7 +71,6 @@ public class TranscriptActivity extends BaseActivity {
         int position = 0;
 
         for (String dialogue : dialogues) {
-            // Highlight character names (before colon)
             if (dialogue.contains(":")) {
                 int colonIndex = dialogue.indexOf(":");
                 if (colonIndex > 0) {
@@ -85,7 +83,6 @@ public class TranscriptActivity extends BaseActivity {
                 }
             }
 
-            // Highlight stage directions (text in parentheses)
             int startParen = dialogue.indexOf("(");
             while (startParen != -1) {
                 int endParen = dialogue.indexOf(")", startParen);
@@ -102,7 +99,7 @@ public class TranscriptActivity extends BaseActivity {
                 }
             }
 
-            position += dialogue.length() + 2; // +2 for "\n\n"
+            position += dialogue.length() + 2;
         }
 
         return spannableString;

@@ -47,7 +47,6 @@ public class SearchFilterDialog extends Dialog {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_search_filter);
 
-        // Настройка размеров диалога
         if (getWindow() != null) {
             getWindow().setBackgroundDrawableResource(R.drawable.dialog_background);
             getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -80,7 +79,6 @@ public class SearchFilterDialog extends Dialog {
             }
         });
 
-        // Установка начального значения
         if (difficultySlider.getValue() == 0) {
             difficultyValue.setText(R.string.all_levels);
         } else {
@@ -89,7 +87,6 @@ public class SearchFilterDialog extends Dialog {
     }
 
     private void setupSpinners() {
-        // Настройка спиннера акцента
         String[] accents = new String[]{
                 getContext().getString(R.string.all_accents),
                 getContext().getString(R.string.american),
@@ -104,7 +101,6 @@ public class SearchFilterDialog extends Dialog {
         accentAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         accentSpinner.setAdapter(accentAdapter);
 
-        // Настройка спиннера источника
         String[] sources = new String[]{
                 getContext().getString(R.string.all_sources),
                 "Netflix",
@@ -158,7 +154,6 @@ public class SearchFilterDialog extends Dialog {
             difficultyValue.setText(String.valueOf(savedDifficulty));
         }
 
-        // Установка сохраненного акцента
         if (!savedAccent.isEmpty()) {
             for (int i = 0; i < accentSpinner.getCount(); i++) {
                 if (accentSpinner.getItemAtPosition(i).equals(savedAccent)) {
@@ -168,7 +163,6 @@ public class SearchFilterDialog extends Dialog {
             }
         }
 
-        // Установка сохраненного источника
         if (!savedSource.isEmpty()) {
             for (int i = 0; i < sourceSpinner.getCount(); i++) {
                 if (sourceSpinner.getItemAtPosition(i).equals(savedSource)) {

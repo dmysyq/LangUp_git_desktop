@@ -155,6 +155,5 @@ public class PremiumContentActivity extends BaseActivity implements SeriesAdapte
 
     private void startSeriesActivity(Series series) {
         // Start the series activity with the selected series
-        // Implementation depends on your existing series activity
     }
 } 

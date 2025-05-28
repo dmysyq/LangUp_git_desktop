@@ -42,7 +42,6 @@ public class AuthManager {
             return false;
         }
         
-        // Check if token needs refresh
         long lastRefreshTime = sharedPreferences.getLong(KEY_TOKEN_REFRESH_TIME, 0);
         if (System.currentTimeMillis() - lastRefreshTime > TOKEN_REFRESH_INTERVAL) {
             refreshToken(currentUser);
